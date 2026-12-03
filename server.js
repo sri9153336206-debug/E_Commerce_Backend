@@ -27,6 +27,16 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+app.get("/", (req, res) => {
+    try {
+        res.send("Welcome to the E-commerce API");
+    } catch (error) {
+        res.status(500).json({
+            message: "Error loading the API"
+        });
+    }
+});
+
 // Get user's cart
 app.get("/api/cart/:userId", async (req, res) => {
     try {
